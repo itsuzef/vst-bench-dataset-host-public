@@ -21,7 +21,15 @@ jobs:
           git clone https://github.com/itsuzef/vst-bench-ml-public.git "$RUNNER_TEMP/package"
           python -c "import json,os,subprocess; pin=json.load(open('fixtures/expected-output.json'))['package']['git_commit']; subprocess.run(['git','-C',os.environ['RUNNER_TEMP']+'/package','checkout',pin],check=True)"
           echo "PACKAGE_VERSION=$(python -c "import json; print(json.load(open('fixtures/expected-output.json'))['package']['version'])")" >> "$GITHUB_ENV"
+      - name: Build the pinned package before publication
+        if: startsWith(github.ref, 'refs/heads/revision/candidate-')
+        run: |
+          python -m pip install --require-hashes -r "$RUNNER_TEMP/package/requirements/lock.txt"
+          python -m pip install build
+          python -m build "$RUNNER_TEMP/package" --outdir "$RUNNER_TEMP/dist"
+          python -m pip install --no-deps "$RUNNER_TEMP"/dist/*.whl
       - name: Download and install the published package
+        if: "!startsWith(github.ref, 'refs/heads/revision/candidate-')"
         run: |
           python -m pip install --require-hashes -r "$RUNNER_TEMP/package/requirements/lock.txt"
           python -m pip download --no-deps --only-binary :all: --dest "$RUNNER_TEMP/dist" "vst-bench-ml==$PACKAGE_VERSION"

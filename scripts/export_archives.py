@@ -44,6 +44,28 @@ PACKAGE_FILES = {
     "src/vst_bench_ml/interop.py", "src/vst_bench_ml/signing.py",
     "tests/scripted_host.py", "tests/test_attempts.py", "tests/test_identity.py",
     "tests/test_interop.py", "tests/test_signing.py",
+    # added in 0.2.1
+    "docs/schemas/README.md",
+    "docs/schemas/archive-receipt.schema.json",
+    "docs/schemas/attempt.schema.json",
+    "docs/schemas/dependency-lock.schema.json",
+    "docs/schemas/event.schema.json",
+    "docs/schemas/expected-identities.schema.json",
+    "docs/schemas/fixed-plan.schema.json",
+    "docs/schemas/fixture-event.schema.json",
+    "docs/schemas/fixture-expected.schema.json",
+    "docs/schemas/host-trace.schema.json",
+    "docs/schemas/manifest.schema.json",
+    "docs/schemas/midi-bank.schema.json",
+    "docs/schemas/parameter-manifest.schema.json",
+    "docs/schemas/profile-report.schema.json",
+    "docs/schemas/prov.schema.json",
+    "docs/schemas/record.schema.json",
+    "docs/schemas/ro-crate.schema.json",
+    "docs/schemas/source-archive.schema.json",
+    "src/vst_bench_ml/chunks.py",
+    "tests/test_chunks.py",
+    "tests/test_json_schemas.py",
 }
 # Tracked files deliberately left out of a snapshot. Every other tracked file must
 # be allowlisted above, so a new source file cannot be dropped silently.
