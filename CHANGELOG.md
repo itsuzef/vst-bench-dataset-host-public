@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4
+
+- Pin full fixture validation to the vst-bench-ml 0.2.1 source and PyPI wheel.
+  The expected plan and eight audio hashes are preserved.
+- Include the chunked exporter, JSON Schemas, documentation and regression tests
+  in the sealed package snapshot. Verify the pair from the extracted archives.
+
 ## 0.2.3
 
 - The build works with only the Xcode Command Line Tools selected. The VST3 SDK asks

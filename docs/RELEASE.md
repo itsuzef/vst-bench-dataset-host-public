@@ -10,8 +10,9 @@
    existing release tags and historical Zenodo archives.
 
 Companion 0.2.0 kept the vst-bench-ml 0.1.1 identity because its gate read only
-schema v1 manifests. Since 0.2.1 the gate also reads schema v2 and pins the
-released vst-bench-ml 0.2.0 commit and PyPI wheel.
+schema v1 manifests. Companion versions 0.2.1 through 0.2.3 added schema v2 support and
+pinned vst-bench-ml 0.2.0. Companion 0.2.4 pins the vst-bench-ml 0.2.1
+commit and PyPI wheel.
 
 Run host unit checks with the package's locked development environment:
 

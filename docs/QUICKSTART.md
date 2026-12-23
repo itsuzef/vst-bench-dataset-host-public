@@ -5,10 +5,9 @@ Command Line Tools, CMake >=3.25, and Git first. Use an empty working directory.
 for a POSIX shell and keep environments, builds, and outputs outside source roots.
 
 Python 3.12 below is an example interpreter, not a requirement that all users
-recreate the historical validation stack. Package 0.2.0 allows
-compatible dependencies for ordinary installation; version 0.1.1 retains its
-original pins. The exact historical reproduction procedure still
-uses its pinned Python/dependency environment and package 0.1.1. See the package's
+recreate the historical validation stack. Package 0.2.1 allows
+compatible dependencies for ordinary installation. Locked fixture validation
+uses package 0.2.1 with the historical dependency lock. See the package's
 [installation guide](https://github.com/itsuzef/vst-bench-ml-public/blob/main/docs/INSTALL.md).
 
 The Python package's Windows/Linux/macOS compatibility matrix is separate from
@@ -21,21 +20,21 @@ another platform requires its native toolchain and additional validation.
 mkdir vst-bench-example
 cd vst-bench-example
 WORK_DIR="$PWD"
-git clone https://github.com/itsuzef/vst-bench-dataset-host-public.git
+git clone --branch v0.2.4 https://github.com/itsuzef/vst-bench-dataset-host-public.git
 HOST_DIR="$WORK_DIR/vst-bench-dataset-host-public"
 python3.12 -m venv "$WORK_DIR/venv"
 source "$WORK_DIR/venv/bin/activate"
-python -m pip install vst-bench-ml==0.2.0
+python -m pip install vst-bench-ml==0.2.1
 ```
 
 Alternatively, install from the public package checkout:
 
 ```sh
-git clone https://github.com/itsuzef/vst-bench-ml-public.git
+git clone --branch v0.2.1 https://github.com/itsuzef/vst-bench-ml-public.git
 python -m pip install "$WORK_DIR/vst-bench-ml-public"
 ```
 
-For an exact release, check out package tag `v0.2.0` and companion tag `v0.2.3`.
+For an exact release, check out package tag `v0.2.1` and companion tag `v0.2.4`.
 Ordinary pip installation resolves transitive dependencies. For the full locked
 validation environment and its exact expected hashes, follow [VALIDATION.md](VALIDATION.md).
 
@@ -97,7 +96,7 @@ negative cases. That evidence is scoped to the tested environment.
 
 ## Preview output before building
 
-The package repository provides [historical 0.1.1 manifest and records examples](https://github.com/itsuzef/vst-bench-ml-public/tree/f90ee6785ab4b31d78d90c34a6a1f4be7e2f5456/docs/examples/fixture-output)
+The package repository provides [historical 0.1.1 manifest and records examples](https://github.com/itsuzef/vst-bench-ml-public/tree/v0.2.1/docs/examples/fixture-output)
 from the sample-free fixture release validation. They are explicitly abbreviated
 documentation, not a complete dataset or a verification fixture. No build is needed
 to read them; this walkthrough generates a complete dataset separately.

@@ -61,8 +61,8 @@ HOST_DIR="$WORK_DIR/vst-bench-dataset-host-public"
 python3.12 -m venv "$WORK_DIR/validation-venv"
 source "$WORK_DIR/validation-venv/bin/activate"
 python -m pip install --require-hashes -r "$PACKAGE_DIR/requirements/lock.txt"
-python -m pip install build
-python -m build "$PACKAGE_DIR" --outdir "$WORK_DIR/dist"
+python -m pip download --no-deps --only-binary :all: --dest "$WORK_DIR/dist" vst-bench-ml==0.2.1
+python -m pip download --no-deps --no-binary :all: --dest "$WORK_DIR/dist" vst-bench-ml==0.2.1
 python -m pip install --no-deps "$WORK_DIR/dist/vst_bench_ml-0.2.1-py3-none-any.whl"
 sh "$HOST_DIR/scripts/build.sh" "$WORK_DIR/build"
 python -B "$HOST_DIR/scripts/validate.py" \
@@ -81,8 +81,7 @@ parameter/MIDI/reset/readback identity, two runs with eight outputs each, the
 stored output/plan hashes, and twelve negative cases. Preserve logs with the exact
 commits and environment. A passing ordinary quickstart is not a substitute.
 
-If starting from a PyPI wheel, download it, then install that local wheel path
-with `--no-deps` after the lock. This allows the validator to bind the supplied
+Installing the downloaded PyPI wheel by local path lets the validator bind the supplied
 wheel to pip's direct-install provenance. An ordinary index install does not
 provide that same local-wheel provenance.
 
